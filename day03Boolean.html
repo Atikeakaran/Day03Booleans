@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        html,
+        body {
+            background-color: rgb(105, 131, 139);
+        }
+    </style>
+    <title>Day 02 Boolean</title>
+</head>
+
+<body>
+    <h3>Doğru Değerleri (true) </h3>
+    <li>Sıfır hariç tüm sayılar (pozitif ve negatif) doğrudur</li>
+    <li>Boş bir dize ('') dışında tüm dizeler doğrudur</li>
+    <li>Boole değeri doğru</li>
+    <h3>Yanlış Değerleri (false)</h3>
+    <li>0</li>
+    <li>0n</li>
+    <li>null</li>
+    <li>undefined</li>
+    <li>NaN</li>
+    <li>the boolean false</li>
+    <li>'', "", ``, empty string</li>
+
+
+
+
+
+
+
+    <script>
+
+
+        let isLightOn = true // ışık açık doğru
+        let isRaining = false // yağıyor yanlış
+        let isHungry = false // aç yanlış
+        let isMarried = true // evli doğru
+        let truValue = 4 > 3    // true -- doğru
+        let falseValue = 4 < 3  // false -- yanlış
+
+        let firstName
+        console.log(firstName) //tanımlanmamış, çünkü henüz bir değer atanmamış.
+        let empty = null
+        console.log(empty) // -> null(boş) , değer yok anlamına gelir
+
+        let secondName = 'Asabeneh'
+        let country = 'Finland'
+
+        /*
+                operator    Example     Same as
+        Atama       =       x = y       x = y
+        Toplama     +=      x += y      x = x + y
+        Çıkarma     -=      x -= y      x = x - y
+        Çarpma      *=      x *= y      x = x * y
+        Bölme       /=      x /= y      x = x / y
+        kalan       %=      x %= y      x = x % y
+        Üstel Sayı  **=     x **= y     x = x ** y
+        
+        */
+
+        let numOne = 4
+        let numTwo = 3
+        let sum = numOne + numTwo // toplama
+        let diff = numOne - numTwo // çıkarma
+        let mult = numOne * numTwo // çarpma
+        let div = numOne / numTwo // bölme
+        let remainder = numOne % numTwo // kalanı bulma (bölmedeki kalan oluyor bu Biraz matematik :D )
+        let powerOf = numOne ** numTwo // buda üstel sayı anlamına geliyor Örnek: 4 Üssü 3 Kaçtır? Biraz matematik 2 :D 
+
+        console.log(sum, diff, mult, div, remainder, powerOf) // 7,1,12,1.33,1, 64   ---- Sonuçları console.log'a tek tek yazıp deneyin
+
+        const PI = 3.14
+        let radius = 100          // metre cinsinden uzunluk
+
+        // Bir dairenin alanını hesaplayalım
+        const areaOfCircle = PI * radius * radius
+        console.log(areaOfCircle)  //  314 m
+
+
+        const gravity = 9.81      // m/s2 cinsinden ( metre saniye cinsi )
+        let mass = 72             // kilogram cinsinden
+
+        // Bir cismin ağırlığını hesaplayalım
+        const weight = mass * gravity
+        console.log(weight)        // 706.32 N(Newton)
+
+        const boilingPoint = 100  // oC cinsinden sıcaklık, suyun kaynama noktası
+        const bodyTemp = 37       // oC cinsinden vücut ısısı
+
+
+        // Dize enterpolasyonu kullanarak dizeyi sayılarla birleştirme
+        /*
+         The boiling point of water is 100 oC. // Suyun kaynama noktası 100 oC'dir.
+         Human body temperature is 37 oC.  // İnsan vücut sıcaklığı 37 oC'dir.
+         The gravity of earth is 9.81 m/s2. // Dünyanın yerçekimi 9.81 m/s2'dir.
+         */
+        console.log(
+            `The boiling point of water is ${boilingPoint} oC.\nHuman body temperature is ${bodyTemp} oC.\nThe gravity of earth is ${gravity} m / s2.`
+        )
+
+        /* Karşılaştırma Operatörleri */
+        console.log(3 > 2)              // true, çünkü 3 2 den büyüktür
+        console.log(3 >= 2)             // true, çünkü 3 2 den büyüktür
+        console.log(3 < 2)              // false,  çünkü 3 2 den büyüktür
+        console.log(2 < 3)              // true, çünkü 2 3 den küçüktür
+        console.log(2 <= 3)             // true, çünkü 2 3 den küçüktür
+        console.log(3 == 2)             // false, çünkü 3 2 ye eşit değildir
+        console.log(3 != 2)             // true, çünkü 3 2 ye eşit değildir
+        console.log(3 == '3')           // true, sadece değeri karşılaştırıyor
+        console.log(3 === '3')          // false, hem değeri hemde veri türünü karşılaştırıyor o yüzden yanlış. Birisi int değeri birisi string değerinden ( Bu denklik operatörü )
+        console.log(3 !== '3')          // true, hem değeri hemde veri türünü karşılaştırıyor o yüzden doğru. (Bu denk değil operatörü)
+        console.log(3 != 3)             // false, değeri karşılaştırıyor
+        console.log(3 !== 3)            // false, hem değeri hem de veri türünü karşılaştırıyor
+        console.log(0 == false)         // true, eşdeğer
+        console.log(0 === false)        // false, tam olarak aynı değil
+        console.log(0 == '')            // true, eşdeğer
+        console.log(0 == ' ')           // true, eşdeğer
+        console.log(0 === '')           // false, tam olarak aynı değil
+        console.log(1 == true)          // true, eşdeğer
+        console.log(1 === true)         // false, tam olarak aynı değil
+        console.log(undefined == null)  // true
+        console.log(undefined === null) // false
+        console.log(NaN == NaN)         // false, eşit değil
+        console.log(NaN === NaN)        // false
+        console.log(typeof NaN)         // number
+
+        console.log('mango'.length == 'avocado'.length)  // false
+        console.log('mango'.length != 'avocado'.length)  // true
+        console.log('mango'.length < 'avocado'.length)   // true
+        console.log('milk'.length == 'meat'.length)      // true
+        console.log('milk'.length != 'meat'.length)      // false
+        console.log('tomato'.length == 'potato'.length)  // true
+        console.log('python'.length > 'dragon'.length)   // false
+
+        /* Mantıksal Operatörler */
+
+        // &&   ve işareti operatörü örneği ( ampersand olarak anlandırılıyor)
+
+        const check1 = 4 > 3 && 10 > 5         // true && true -> true
+        const check2 = 4 > 3 && 10 < 5         // true && false -> false
+        const check3 = 4 < 3 && 10 < 5         // false && false -> false
+
+        // || boru veya operatör, örnek
+
+        const check4 = 4 > 3 || 10 > 5         // true  || true -> true
+        const check5 = 4 > 3 || 10 < 5         // true  || false -> true
+        const check6 = 4 < 3 || 10 < 5         // false || false -> false
+
+        //! olumsuzlama örnekleri
+
+        let check7 = 4 > 3                     // true
+        let check8 = !(4 > 3)                  //  false
+
+        //let isLightOn = true
+        console.log("islighton: " + isLightOn);
+        let isLightOff = !isLightOn             // false
+        //let isMarried = !false                // true
+        console.log("isMarried: " + isMarried);
+
+        /*Arttırma operatörü*/
+        let count1 = 0
+        console.log(++count1)        // 1
+        console.log(count1)          // 1
+
+        let count2 = 0
+        console.log(count2++)        // 0
+        console.log(count2)          // 1
+
+/*Azaltma operatörü*/
+
+let count3 = 0
+console.log(--count3) // -1
+console.log(count3)  // -1
+let count4 = 0
+console.log(count4--) // 0
+console.log(count4)   // -1
+
+/* Koşul Operatörü (Ternary - Üçlü ) */
+let isRaining1 = true
+isRaining1
+  ? console.log('You need a rain coat.')
+  : console.log('No need for a rain coat.')
+isRaining1 = false
+
+isRaining1
+  ? console.log('You need a rain coat.')
+  : console.log('No need for a rain coat.')
+//   You need a rain coat.
+//  No need for a rain coat. 
+  let number = 5
+number > 0
+  ? console.log(`${number} is a positive number`)
+  : console.log(`${number} is a negative number`)
+number = -5
+
+number > 0
+  ? console.log(`${number} is a positive number`)
+  : console.log(`${number} is a negative number`)
+
+  //5 is a positive number
+  //-5 is a negative number
+
+/* Window Metotları */ 
+/* Window alert() metot */
+// alert(message)
+alert('Welcome to 30DaysOfJavaScript')
+
+/* Window prompt() metot 
+Pencere yöntemleri, tarayıcınızda giriş değerlerini almak için bir giriş içeren bir bilgi istemi kutusu görüntüler ve giriş verileri bir değişkende saklanabilir. prompt() yöntemi iki argüman alır. İkinci argüman isteğe bağlıdır.
+prompt('required text', 'optional text') 
+*/
+let number1 = prompt('Enter number', 'number goes here')
+console.log(number)
+
+/*Window confirm() metot
+confirm() yöntemi, bir Tamam ve İptal düğmesiyle birlikte belirli bir mesaj içeren bir iletişim kutusu görüntüler. Bir onay kutusu genellikle bir kullanıcıdan bir şeyi yürütmek için izin istemek için kullanılır. Pencere confirm() argüman olarak bir dize alır. Tamam'a tıklamak doğru değeri verir, İptal düğmesine tıklamak yanlış değeri verir.*/
+
+const agree = confirm('Are you sure you like to delete? ')
+console.log(agree) // result will be true or false based on what you click on the dialog box
+
+/*
+METHOD                  AÇIKLAMA              ÖRNEK
+getFullYear()             yyyy                2020
+getMonth()                0-11                0
+getDate()                 1-31                4
+getHours()                0-23                0
+getMinutes()              0-59                56
+getSeconds()              0-59                41
+getMiliSeconds()          0-999               341
+getTime()           milisn jan 01,1970        1578092201341
+getDay()            get the weekday(0-6)      6
+
+*/
+
+/*Bir Zaman Objesi Oluşturma */
+const n1 = new Date()
+console.log(n1) // Sat Jan 04 2020 00:56:41 GMT+0200 (Eastern European Standard Time)
+/*Bir time objesi oluşturduk ve tablo üzerinde bahsettiğimiz get yöntemlerini kullanarak objeden herhangi bir tarih saat bilgisine ulaşabiliyoruz.
+
+Tam Yılı Almak
+Bir zaman objesinden tam yılı çıkaralım veya alalım.
+*/
+//const n2 = new Date()
+console.log(n1.getFullYear()) // 2020
+/*Ayı Almak
+Bir zaman objesinden ayı çıkaralım veya alalım.
+*/
+//const n3 = new Date()
+console.log(n1.getMonth()) // Bunu yazdığınızda muhtemelen bulunduğunuz aydan bir önceki ayın sayısını alıcaktır çünkü aylar 0-11 arasında oluşuyor. Ocak 1 değil 0. ay oluyor aralıkta 11. ay oluyor.
+/*Tarihi Almak
+Bir zaman objesinden ayın tarihini çıkaralım veya alalım.
+*/
+//const n4 = new Date()
+console.log(n1.getDate()) // yukardaki örnekte bulunan açıklamaya ek olarak geçen ayın gün sayısını verecektir.
+/*Günü Almak
+Bir zaman objesinden haftanın gününü çıkaralım veya alalım.
+*/
+//const n5 = new Date()
+console.log(n1.getDay()) // 6, because the day is Saturday which is the 7th day
+//  Sunday is 0, Monday is 1 and Saturday is 6
+// Getting the weekday as a number (0-6)
+/*Saati Almak
+Bir zaman objesinden saatleri çıkaralım veya alalım.
+*/
+//const n6 = new Date()
+console.log(n1.getHours())  
+/*Dakikayı Almak
+Bir zaman objesinden dakikaları çıkaralım veya alalım.
+*/
+//const n7 = new Date()
+console.log(n1.getMinutes())  
+/*Saniyeyi Almak
+Bir zaman objesinden saniyeleri çıkaralım veya alalım.
+*/
+//const n8 = new Date()
+console.log(n1.getSeconds()) 
+/*Zamanı Almak
+Bu metot 1 Ocak 1970'den itibaren milisaniye cinsinden süre verir. Unix zamanı olarak da bilinir. Unix zamanını iki şekilde alabiliriz:
+*/
+/*getTime() Kullanımı*/
+//const n9 = new Date() //
+console.log(n1.getTime()) // çıktı farklı olacaktır , 1 Ocak 1970 den kullandığınız zaman arasındaki süreyi milisaniye cinsinden verecektir.
+/*Date.now() Kullanımı*/
+const allSeconds = Date.now() //
+console.log(allSeconds) // çıktı farklı olacaktır , 1 Ocak 1970 den kullandığınız zaman arasındaki süreyi milisaniye cinsinden verecektir.
+
+const timeInSeconds = new Date().getTime()
+console.log(allSeconds == timeInSeconds) // true
+/*Bu değerleri insan tarafından okunabilir bir zaman biçimine biçimlendirelim.
+
+Örnek:
+*/
+const n11 = new Date()
+const year = n11.getFullYear() // yılı döndürür
+const month = n11.getMonth() + 1 // ayı döndürür (0 - 11) olduğu için +1 ekliyor
+const date = n11.getDate() // günü döndürür (1 - 31)
+const hours = n11.getHours() // sayıyı döndürür (0 - 23)
+const minutes = n11.getMinutes() // sayıyı döndürür (0 -59)
+
+console.log(`${date}/${month}/${year} ${hours}:${minutes}`) // çıktı farklı olacaktır
+
+
+
+    </script>
+</body>
+
+</html>

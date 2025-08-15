@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="tr">
+<link rel="stylesheet" href="style.css">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Day 03 egzersizleri</title>
+</head>
+
+<body>
+
+
+    <h2 class="dt">1- Üçgen Alan Hesabı</h2>
+    <div class="dd">
+        <input type="text" placeholder="Taban Uzunluğunu Girin" id="taban">
+        <input type="text" placeholder="Yüksekliği Girin" id="yukseklik">
+        <br>
+        <button id="alanUcgen">Üçgen - Alan Hesapla</button>
+        <p>Üçgen alanı: <span id="ucgenAlan">0</span></p>
+    </div>
+
+    <h2>2-Üçgen Çevre Hesabı</h2>
+    <div class="dd">
+        <input type="text" placeholder="A kenarını giriniz" id="sideA">
+        <input type="text" placeholder="B kenarını giriniz" id="sideB">
+        <input type="text" placeholder="C kenarını giriniz" id="sideC">
+        <br>
+        <button id="cevreUcgen">Üçgen - Çevre Hesapla</button>
+        <p>Üçgen Çevresi: <span id="ucgenCevre">0</span></p>
+    </div>
+
+    <h2>3-Dikdörtgen Alan Hesabı</h2>
+    <div class="dd">
+        <input type="text" placeholder="Uzun kenarını giriniz" id="uzunK">
+        <input type="text" placeholder="Kısa kenarını giriniz" id="kisaK">
+        <br>
+        <button id="hesaplaDikdortgen">Çevre Hesapla</button>
+        <p>
+            Dikdörtgen alanı: <span id="dikdortgenAlan">0</span> <br>
+            Dikdörtgen çevresi: <span id="dikdortgenCevre">0</span>
+        </p>
+    </div>
+
+    <h2>4-Daire Alan Hesabı</h2>
+    <div class="dd">
+        <input type="text" placeholder="Dairenin Yarı Çapını giriniz" id="yariCap">
+        <button id="hesaplaDaire">daire için Hesapla</button>
+        <p>
+            daire alanı: <span id="daireAlan">0</span> <br>
+            daire çevresi: <span id="daireCevre">0</span>
+        </p>
+    </div>
+    <h2>5-Kesim Noktaları</h2>
+    <div>
+        y = 2x -2'nin eğimini, x kesme noktasını ve y kesme noktasını hesaplayın
+        <p id="soru2_5"></p>
+        Eğim m = (y2-y1)/(x2-x1). (2, 2) noktası ile (6,10) noktası arasındaki eğimi bulun
+        <p id="soru2_6"></p>
+
+    </div>
+    <h2>8-x,y Değerlerini Bulma</h2>
+    <div>
+        y'nin değerini hesaplayın (y = x2 + 6x + 9). Farklı x değerleri kullanmayı deneyin ve y'nin hangi x değerinin 0
+        olduğunu bulun.
+        <p id="soru2_8"></p>
+    </div>
+    <h2>9-Kişinin ücretini hesapla?</h2>
+    <div>
+        <input type="text" placeholder="Saat sayısını girin: " id="saat">
+        <input type="text" placeholder="Saat başına ücreti girin:" id="saatOran">
+        <br>
+        <button id="2_9Hesapla">Hesapla</button>
+
+        <p>Your weekly earning is <span id="soru2_9">0</span></p>
+
+    </div>
+    <h2>10-Adınız uzun mu kısa mı?</h2>
+    <div>
+        <input type="text" placeholder="İsminizi girin:" id="ad">
+        <button id="2_10Hesapla">Hesapla</button>
+        <p>sonuç: <span id="soru2_10">0</span></p>
+
+    </div>
+    <h2>11-Adınız Soyad karakter karşılaştırması</h2>
+    <div>
+        <input type="text" placeholder="adinizi girin:" id="isim">
+        <input type="text" placeholder="Soyadinizi girin:" id="soyisim">
+        <button id="2_11Hesapla">Hesapla</button>
+        <p>sonuç: <span id="soru2_11">0</span></p>
+
+    </div>
+
+    <h2>12-yaş hesaplama</h2>
+    <div>
+        <input type="text" placeholder="Doğum yılınızı girin:" id="yas">
+        <input type="text" placeholder="yılı girin:" id="yas2">
+        <button id="2_12Hesapla">Hesapla</button>
+        <p>sonuç: <span id="soru2_12">0</span></p>
+    </div>
+
+    <h2>13 - Araba Kullanım Hakkı</h2>
+    <div>
+        <input type="text" placeholder="Doğum yılınızı girin:" id="dyil">
+        <button id="2_13Hesapla">Hesapla</button>
+        <p> <span id="soru2_13">0</span></p>
+    </div>
+
+    <h2>14 - Yaşanın yılın saniye hesabı</h2>
+    <div>
+        <input type="text" placeholder="yaşanan yıl" id="yyil">
+        <button id="2_14Hesapla">Hesapla</button>
+        <p> <span id="soru2_14">0</span></p>
+    </div>
+
+    <h2>15 - Tarih saat yazımları</h2>
+    <div>
+
+        <button id="2_15Hesapla">Hesapla</button>
+        <p id="soru2_15"> </p>
+    </div>
+
+
+    <script>
+        /* 
+                //SEVİYE 1
+        
+                // Soru-1 
+                //firstName, lastName, country, city, age, isMarried, year değişkenlerini oluşturun ve bunlara değer atayın. Farklı veri türlerini kontrol etmek için typeof operatörünü kullanın.
+                
+                let firstName = "Ati";
+                let lastName = "KRN";
+                let country = "TR";
+                let city = "ANK";
+                let age = 0;
+                let isMarried = true;
+                const now = new Date();
+                const year = now.getFullYear();
+                console.log(`
+                    firstName:  ${firstName} - ${typeof firstName}
+                    lastName:   ${lastName} - ${typeof lastName} 
+                    country:    ${country} - ${typeof country} 
+                    city:       ${city} - ${typeof city} 
+                    age:        ${age} - ${typeof age} 
+                    isMarried:  ${isMarried} - ${typeof isMarried} 
+                    year:       ${year} - ${typeof year}`);
+        
+        
+                // Soru-2 
+                //'10' türünün 10'a eşit olup olmadığını kontrol edin
+                
+                console.log(10 === '10');
+                console.log(10 == '10');
+                console.log(typeof 10);
+                console.log(typeof '10');
+        
+                // Soru-3
+                //parseInt('9.8') 10'a eşit olup olmadığını kontrol edin
+                
+                console.log(Math.ceil('9.8'));
+                console.log(parseInt(9.8));
+        
+                // Soru-4
+                //Boolean değeri, doğru veya yanlıştır.
+                //    - Doğruluk değeri sağlayan üç JavaScript ifadesi yazın.
+                //    - Yanlış değer sağlayan üç JavaScript ifadesi yazın.
+                
+                let isRaining = true;
+                console.log("isMarried: " + isMarried);
+                console.log("isRaining: " + !isRaining);
+        
+                // Soru-5
+                //console.log() kullanmadan önce aşağıdaki karşılaştırma ifadesinin sonucunu bulun. Sonuca karar verdikten sonra console.log() kullanarak onaylayın.
+                //    - 4 > 3
+                //    - 4 >= 3
+                //    - 4 < 3
+                //    - 4 <= 3
+                //    - 4 == 4
+                //    - 4 === 4
+                //    - 4 != 4
+                //    - 4 !== 4
+                //    - 4 != '4'
+                //    - 4 == '4'
+                //    - 4 === '4'
+                //    - Python ve jargonun uzunluğunu bulun ve yanlış bir karşılaştırma ifadesi yapın.
+                
+                let a = (4 > 3);
+                let b = (4 >= 3);
+                let c = (4 < 3);
+                let d = (4 <= 3);
+                let e = (4 == 4);
+                let f = (4 === 4);
+                let g = (4 != 4);
+                let h = (4 !== 4);
+                let j = (4 != '4');
+                let k = (4 == '4');
+                let l = (4 === '4');
+                console.log(`a = ${a}        b = ${b}        c = ${c}   d = ${d}        e = ${e}        f = ${f}        g = ${g}        h = ${h}        j = ${j}        k = ${k}        l = ${l}        `)
+                let m = "Python";
+                let n = "jargon";
+                console.log(m.length + "   " + n.length);
+        
+                // Soru-6
+                //console.log() kullanmadan önce aşağıdaki ifadelerin sonucunu bulun. Sonuca karar verdikten sonra console.log() kullanarak onaylayın.
+                //    - 4 > 3 && 10 < 12  // true && true -> true
+                //    - 4 > 3 && 10 > 12  // true && false -> false
+                //    - 4 > 3 || 10 < 12  // true && true -> true
+                //    - 4 > 3 || 10 > 12  // true && false -> true
+                //    - !(4 > 3)          // false
+                //    - !(4 < 3)          // true
+                //    - !(false)          // true 
+                //    - !(4 > 3 && 10 < 12)   // false
+                //    - !(4 > 3 && 10 > 12)   // true
+                //    - !(4 === '4')          // false
+                //    - Hem dragon hem de python'da 'on' yoktur.
+                
+                let a1 = 4 > 3 && 10 < 12;      // true && true -> true
+                let b1 = 4 > 3 && 10 > 12;      // true && false -> false
+                let c1 = 4 > 3 || 10 < 12;      // true && true -> true
+                let d1 = 4 > 3 || 10 > 12;      // true && false -> true
+                let e1 = !(4 > 3);              // false
+                let f1 = !(4 < 3);              // true
+                let g1 = !(false);              // true 
+                let h1 = !(4 > 3 && 10 < 12);   // false
+                let j1 = !(4 > 3 && 10 > 12);   // true
+                let k1 = !(4 === '4');          // false
+                let l1 = ("dragon" || "jargon").match("on");              // false
+                console.log(`a1 = ${a1}        b1 = ${b1}        c1 = ${c1}   d1 = ${d1}        e1 = ${e1}        f1 = ${f1}        g1 = ${g1}        h1 = ${h1}        j1 = ${j1}        k1 = ${k1}        l1 = ${l1}        `)
+        
+                //Soru-7
+                //Aşağıdaki etkinlikleri yapmak için Date nesnesini kullanın.
+                //    a3- Bugün yıl nedir?
+                //    b3- Bugünün ayı rakam olarak nedir?
+                //    c3- Bugünün tarihi nedir?
+                //    d3- Bugün sayı olarak gün nedir?
+                //    e3- Şimdi saat kaç?
+                //    f3- Dakika kaç şimdi?
+                //    g3- 1 Ocak 1970'den bugüne kadar geçen saniye sayısını bulun.
+                
+                let a3 = new Date();
+                console.log(a3);
+                console.log(a3.getMonth())
+                console.log(a3.getDate())
+                console.log(a3.getDay())
+                console.log(a3.getHours())
+                console.log(a3.getMinutes())
+                console.log(a3.getSeconds())
+                console.log(a3.getTime())
+         */
+        /*SEVİYE 2*/
+
+        /* Soru 2.1
+        Kullanıcıdan üçgenin tabanını ve yüksekliğini girmesini ve bir üçgenin alanını hesaplamasını isteyen bir komut dosyası yazın (alan = 0,5 x b x h).
+            Enter base: 20
+            Enter height: 10
+            The area of the triangle is 100
+        */
+        const txtYukseklik = document.getElementById("yukseklik");
+        const txtTaban = document.getElementById("taban");
+        const BtnAlanUcgen = document.getElementById("alanUcgen");
+        const ucgenAlan = document.getElementById("ucgenAlan");
+        BtnAlanUcgen.onclick = function () {
+            const sayi1 = txtTaban.value;
+            const sayi2 = txtYukseklik.value;
+            const hesapla1 = sayi1 * sayi2 / 2;
+            ucgenAlan.textContent = hesapla1;
+        }
+
+        /* Soru 2.2
+        Kullanıcıdan üçgenin a kenarını, b kenarını ve c kenarını girmesini ve üçgenin çevresini hesaplamasını isteyen bir komut dosyası yazın (çevre = a + b + c)
+            Enter side a: 5
+            Enter side b: 4
+            Enter side c: 3
+            The perimeter of the triangle is 12
+        */
+        const sideA = document.getElementById("sideA");
+        const sideB = document.getElementById("sideB");
+        const sideC = document.getElementById("sideC");
+        const ucgenCevre = document.getElementById("ucgenCevre");
+        const btnCevreUcgen = document.getElementById("cevreUcgen");
+
+        btnCevreUcgen.onclick = function () {
+            const sayi3 = parseInt(sideA.value);
+            const sayi4 = parseInt(sideB.value);
+            const sayi5 = parseInt(sideC.value);
+            const hesapla2 = (sayi3 + sayi4 + sayi5);
+            ucgenCevre.textContent = hesapla2;
+        }
+
+        /* Soru 2.3
+        Komut istemini kullanarak uzunluk ve genişliği alın ve bir dikdörtgenin alanını hesaplayın (alan = uzunluk x genişlik ve dikdörtgenin çevresi (çevre = 2 x (uzunluk + genişlik))
+        */
+        const uzunK = document.getElementById("uzunK");
+        const kisaK = document.getElementById("kisaK");
+        const btnDikdortgen = document.getElementById("hesaplaDikdortgen");
+        const dAlan = document.getElementById("dikdortgenAlan");
+        const dCevre = document.getElementById("dikdortgenCevre");
+
+        btnDikdortgen.onclick = function () {
+            const sayi6 = parseInt(uzunK.value);
+            const sayi7 = parseInt(kisaK.value);
+
+            const hesapla3 = (sayi6 * sayi7);
+            const hesapla4 = (sayi6 + sayi7) * 2;
+            dAlan.textContent = hesapla3;
+            dCevre.textContent = hesapla4;
+        }
+        /* Soru 2.4
+        Komut istemini kullanarak yarıçapı alın ve bir dairenin alanını (alan = pi x r x r) ve bir dairenin çevresini (c = 2 x pi x r) hesaplayın, burada pi = 3.14.
+        */
+        const yariCap = document.getElementById("yariCap");
+        const btnDaire = document.getElementById("hesaplaDaire");
+        const daireAlan = document.getElementById("daireAlan");
+        const daireCevre = document.getElementById("daireCevre");
+
+        btnDaire.onclick = function () {
+            const sayi8 = parseInt(yariCap.value);
+            const hesapla5 = (sayi8 * sayi8 * Math.PI);
+            const hesapla6 = (2 * sayi8 * Math.PI);
+            daireAlan.textContent = Math.floor(hesapla5);
+            daireCevre.textContent = Math.floor(hesapla6);
+        }
+        /* Soru 2.5
+        y = 2x -2'nin eğimini, x kesme noktasını ve y kesme noktasını hesaplayın
+        */
+        let slope1 = 2; // m
+        let x_intercept = 1; // c / m
+        let y_intercept = -2; // c
+
+        /* Soru 2.6
+        Eğim m = (y2-y1)/(x2-x1). (2, 2) noktası ile (6,10) noktası arasındaki eğimi bulun
+        */
+        let x1 = 2, y1 = 2;
+        let x2 = 6, y2 = 10;
+        let slope2 = (y2 - y1) / (x2 - x1);
+
+        /* Soru 2.7
+        Yukarıdaki iki sorunun eğimini karşılaştırın.
+        */
+        const soru2_5 = document.getElementById("soru2_5");
+        const soru2_6 = document.getElementById("soru2_6");
+        soru2_5.textContent = `Eğim: ${slope1}, x-kesim noktası: ${x_intercept}, y-kesim noktası: ${y_intercept}`;
+        soru2_6.textContent = (`Eğim: ${slope2}`);
+        /* Soru 2.8
+        y'nin değerini hesaplayın (y = x2 + 6x + 9). Farklı x değerleri kullanmayı deneyin ve y'nin hangi x değerinin 0 olduğunu bulun.
+        */
+        const soru2_8 = document.getElementById("soru2_8");
+        let y = 0;
+        let x_values = [-3];
+        for (let x of x_values) {
+            let y = (x * x) + (6 * x) + 9;
+            soru2_8.textContent = (`x=${x}, y=${y}`);
+        }
+
+
+        /* Soru 2.9
+        Kullanıcıdan saat ve saat başına oran girmesini isteyen bir komut dosyası yazın. Kişinin ücretini hesapla?
+            Enter hours: 40
+            Enter rate per hour: 28
+            Your weekly earning is 1120
+        */
+        const saat = document.getElementById("saat");
+        const saatOran = document.getElementById("saatOran");
+        const soru2_9 = document.getElementById("soru2_9");
+        const btn2_9Hesapla = document.getElementById("2_9Hesapla");
+
+        btn2_9Hesapla.onclick = function () {
+            const txtSaat = parseFloat(saat.value);
+            const txtSaatOran = parseFloat(saatOran.value);
+            const hesapla7 = txtSaat * txtSaatOran;
+            soru2_9.textContent = Math.floor(hesapla7);
+        }
+
+
+        /* Soru 2.10
+        Adınızın uzunluğu 7'den büyükse, adınız uzun, yoksa adınızın kısa olduğunu söyleyin.
+        */
+        const txtAd = document.getElementById("ad");
+        const soru2_10 = document.getElementById("soru2_10");
+        const btn2_10Hesapla = document.getElementById("2_10Hesapla");
+
+        btn2_10Hesapla.onclick = function () {
+            const hesapla8 = (txtAd.value.length > 7) ? `${txtAd.value} - ${txtAd.value.length} (uzun).` : `${txtAd.value} - ${txtAd.value.length} (kısa)`;
+            console.log(hesapla8);
+            soru2_10.value = hesapla8;
+            soru2_10.textContent = hesapla8;
+        }
+
+        /* Soru 2.11
+        Adınızın uzunluğunu ve soyadınızın uzunluğunu karşılaştırın ve bu çıktıyı almalısınız.
+        
+            const firstName = 'Asabeneh'
+            const lastName = 'Yetayeh'
+
+                Your first name, Asabeneh is longer than your family name, Yetayeh
+        */
+        const firstName = document.getElementById("isim");
+        const lastName = document.getElementById("soyisim");
+        const soru2_11 = document.getElementById("soru2_11");
+        const btn2_11Hesapla = document.getElementById("2_11Hesapla");
+
+        btn2_11Hesapla.onclick = function () {
+            const hesapla9 = (firstName.value.length > lastName.value.length) ? `Adınız "${firstName.value}", soyadınızdan "${lastName.value}", daha uzun.` : `Soyadınız "${lastName.value}", adınızdan "${firstName.value}" daha uzun.`;
+            console.log(hesapla9);
+            soru2_11.textContent = hesapla9;
+        }
+        /*
+        
+        Soru 2.12
+        İki değişken myAge ve yourAge bildirin ve bunlara başlangıç değerleri ile myAge ve yourAge atayın.
+            let myAge = 250
+            let yourAge = 25
+            I am 225 years older than you.
+                */
+
+        const myAge = document.getElementById("yas");
+        const yourAge = document.getElementById("yas2");
+        const soru2_12 = document.getElementById("soru2_12");
+        const btn2_12Hesapla = document.getElementById("2_12Hesapla");
+
+        btn2_12Hesapla.onclick = function () {
+            const myage1 = parseInt(myAge.value)
+            const yourage1 = parseInt(yourAge.value)
+            const hesapla10 = yourage1 - myage1;
+            console.log(hesapla10);
+            soru2_12.textContent = hesapla10;
+        }
+        /* Soru 2.13
+        İstemi kullanarak, kullanıcının doğduğu yılı alır ve kullanıcı 18 veya daha büyükse, kullanıcıya belirli bir süre beklemesini söylemediği takdirde, kullanıcının araba kullanmasına izin verir.
+        
+            Enter birth year: 1995
+            You are 25. You are old enough to drive
+        
+            Enter birth year: 2005
+            You are 15. You will be allowed to drive after 3 years.
+        */
+
+        const dyil = document.getElementById("dyil");
+        const soru2_13 = document.getElementById("soru2_13");
+        const btn2_13Hesapla = document.getElementById("2_13Hesapla");
+
+        btn2_13Hesapla.onclick = function () {
+            const currentYear = new Date().getFullYear();
+            const age = currentYear - parseInt(dyil.value);
+            if (age >= 18) {
+                soru2_13.textContent = `Sen ${age} yaşındası. Ehliyet alabilirsin.`;
+            } else {
+                soru2_13.textContent = `Sen ${age} yaşındasın. ${18 - age} yıl sonra ehliyet alabileceksin.`;
+            }
+        }
+
+        /* Soru 2.14
+        Kullanıcıdan yıl sayısını girmesini isteyen bir komut dosyası yazın. Bir kişinin yaşayabileceği saniye sayısını hesaplayın. Birinin sadece yüz yıl yaşadığını varsayalım
+        
+            Enter number of years you live: 100
+            You lived 3153600000 seconds.
+        */
+        const yyil = document.getElementById("yyil");
+        const soru2_14 = document.getElementById("soru2_14");
+        const btn2_14Hesapla = document.getElementById("2_14Hesapla");
+
+        btn2_14Hesapla.onclick = function () {
+            const years = parseInt(yyil.value);
+            const seconds = years * 365 * 24 * 60 * 60;
+            soru2_14.textContent = `${years} yıl yaşayan biri. ${seconds} saniye yaşamış olur.`;
+        }
+
+        /* Soru 2.15
+        Tarih saat nesnesini kullanarak insan tarafından okunabilir bir saat biçimi oluşturun
+        
+            YYYY-MM-DD HH:mm
+            DD-MM-YYYY HH:mm
+            DD/MM/YYYY HH:mm
+        */
+
+
+        const soru2_15 = document.getElementById("soru2_15");
+        const btn2_15Hesapla = document.getElementById("2_15Hesapla");
+
+        btn2_15Hesapla.onclick = function () {
+           
+const bugun = new Date();
+const now= bugun.toLocaleString('tr-TR', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+});
+            soru2_15.textContent = `Bugünün tarihi: ${now}`;
+        }
+
+
+ 
+
+        /*SEVİYE */
+
+        /* Soru 3.1
+        Tarih saat nesnesini kullanarak insan tarafından okunabilir bir saat biçimi oluşturun. Saat ve dakika her zaman iki basamaklı olmalıdır (7 saat 07 ve 5 dakika 05 olmalıdır)
+            YYY-MM-DD HH:mm eg. 20120-01-02 07:05
+        */
+    </script>
+</body>
+
+</html>
